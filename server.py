@@ -236,9 +236,24 @@ WRAP_HEAD = (
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     '<meta name="theme-color" content="#ECE2D0" media="(prefers-color-scheme: light)">\n'
     '<meta name="theme-color" content="#0C111A" media="(prefers-color-scheme: dark)">\n'
-    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E'
-    '%3Ccircle cx=%2232%22 cy=%2232%22 r=%2226%22 fill=%22%23D9661E%22/%3E%3C/svg%3E">\n'
+    '<link rel="icon" type="image/png" href="/icons/icon-192.png">\n'
+    '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">\n'
+    '<link rel="manifest" href="/manifest.webmanifest">\n'
+    '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-title" content="habituality">\n'
 )
+
+# What a phone needs to install the page like an app: a name, icons, and "open without the address bar".
+MANIFEST = json.dumps({
+    'id': '/', 'name': 'habituality', 'short_name': 'habituality', 'description': 'A small journal for friends who are quitting habits together.',
+    'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#ECE2D0', 'theme_color': '#ECE2D0',
+    'icons': [
+        {'src': '/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+        {'src': '/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+        {'src': '/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+    ]}, separators=(',', ':')).encode('utf-8')
+# the only files served from the icons folder, whatever else lies in it
+ICONS = ('icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png')
 _index = {'mtime': None, 'body': b''}
 
 
@@ -545,6 +560,10 @@ class Handler(BaseHTTPRequestHandler):
                     'Cache-Control': 'no-cache', 'Content-Security-Policy': PAGE_CSP, 'X-Frame-Options': 'DENY'})
             if path == '/favicon.ico':
                 return self.send(204)
+            if path == '/manifest.webmanifest' and method in ('GET', 'HEAD'):
+                return self.send(200, MANIFEST, 'application/manifest+json', {'Cache-Control': 'no-cache'})
+            if path.startswith('/icons/') and path[len('/icons/'):] in ICONS and method in ('GET', 'HEAD'):
+                return self.icon(path[len('/icons/'):])
             if path.startswith('/_blob/') and method in ('GET', 'HEAD'):
                 return self.blob(self.need_user(), path[len('/_blob/'):])
             if path.startswith('/api/'):
@@ -567,6 +586,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(500, {'code': 'internal', 'message': 'Something went wrong on the server.'})
             except OSError:
                 pass
+
+    # home-screen icons (public: a phone fetches them without the login cookie)
+    def icon(self, name):
+        try:
+            with open(os.path.join(HERE, 'icons', name), 'rb') as f:
+                body = f.read()
+        except OSError:
+            raise ApiError(404, 'not_found', 'Not found.')
+        self.send(200, body, 'image/png', {'Cache-Control': 'public, max-age=86400'})
 
     # files
     def blob(self, user, fid):

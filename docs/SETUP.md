@@ -100,7 +100,7 @@ sh install.sh
 
 1. On your phone, keep Tailscale **on** and open the address from step 5.
 2. Create your account with the setup code. You become the owner.
-3. Tip: Safari → Share → **Add to Home Screen**, so it opens like an app.
+3. Install it like an app: tap your round letter → **Install as an app**. It works on iPhone and Android, and shows the steps for your phone.
 
 ## 7. Add a friend (repeat per friend)
 
@@ -123,7 +123,7 @@ Then send them the message below.
 > 3. Open this share link and tap **Accept**: `<Tailscale share link>`
 > 4. Turn Tailscale **on**, then open: `<app invite link>`
 > 5. Pick a name, username and a password (12+ characters, e.g. 3–4 random words).
-> 6. Next time, just open `https://habituality.<…>.ts.net` with Tailscale on. Add it to your home screen.
+> 6. Next time, just open `https://habituality.<…>.ts.net` with Tailscale on. To get it as an app: tap your round letter → Install as an app.
 >
 > Tailscale only sends traffic for my server through it. Your normal internet stays the same. If you use another VPN, you may need to switch between them.
 
@@ -146,7 +146,7 @@ Then send them the message below.
 ## Update to a new version
 
 - **From GitHub:** `cd /root/habituality && git pull && sh install.sh`
-- **With a zip:** copy the new folder in (step 4) and run `sh install.sh` again.
+- **With a zip:** copy the new zip in (step 4), unpack it, and run `sh install.sh` in the new folder.
 Your data in `/var/lib/habituality` stays.
 
 ## Backups

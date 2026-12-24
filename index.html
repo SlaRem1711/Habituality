@@ -64,7 +64,12 @@ svg.i{width:20px;height:20px;display:block;flex:none}
   .sos{height:38px;padding:0 12px 0 10px;font-size:13px}
   .htools{gap:6px}
 }
-@media (max-width:350px){ .brand{font-size:21px} .sos{padding:0 10px} .sos i{display:none} }
+@media (max-width:374px){
+  .htools .round{width:36px;height:36px}
+  .sos{height:36px;padding:0 11px 0 9px}
+  .htools{gap:5px}
+}
+@media (max-width:350px){ .brand{font-size:21px} .htools .round{width:34px;height:34px} .sos{height:34px;padding:0 10px} .sos i{display:none} }
 .notice{margin:10px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--paper);font-size:14px;color:var(--ink-2)}
 .notice b{color:var(--ink)}
 main.wrap{padding-block:4px calc(130px + env(safe-area-inset-bottom,0px))}
@@ -102,6 +107,7 @@ body.has-mini main.wrap{padding-bottom:calc(196px + env(safe-area-inset-bottom,0
 .prompt p{margin:0;color:var(--ink-2)}
 .lockline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--ink-2);padding:2px 4px}
 .lockline svg{color:var(--accent-ink)}
+.lockline .ll-t{flex:1 1 200px;min-width:0}
 .urges{display:grid;gap:8px}
 .urge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px 10px 10px;border-radius:18px;background:color-mix(in srgb, var(--sos) 9%, var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--sos) 35%, transparent)}
 .urge .t{flex:1 1 180px;min-width:0;font-size:14.5px;line-height:1.4}
@@ -147,12 +153,41 @@ body.has-mini main.wrap{padding-bottom:calc(196px + env(safe-area-inset-bottom,0
 .rb{background:var(--paper-2);border-radius:16px;padding:8px 12px;min-width:0}
 .rb-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .rb-h b{font:800 13.5px var(--ui)}
-.rb-h span{font:600 12px var(--ui);color:var(--ink-3)}
+.rb-h span,.rb-h time{font:600 12px var(--ui);color:var(--ink-3)}
+.rb-lock{background:transparent;border:1px dashed var(--line);display:grid;gap:8px;padding-bottom:11px}
+.rb-lock .rb-h svg{width:15px;height:15px;margin-left:auto;color:var(--ink-3)}
+.rb-lock .bar{display:block;height:8px;border-radius:4px;background:var(--line-2)}
+.rlock{font-size:14px;padding:0 2px}
+.rlock svg{width:17px;height:17px}
 .rb-h .del{margin-left:auto;border:0;background:none;padding:0;font:700 12px var(--ui);color:var(--ink-3)}
 .rb p{margin:2px 0 0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .rb img{display:block;max-width:min(240px,100%);border-radius:12px;margin-top:6px}
+/* a reply to a comment: folded behind a short dash line; open, an elbow points from the comment to each person who answered */
+.thr{position:relative;--elbow:color-mix(in srgb, var(--ink-3) 62%, var(--paper))}
+.thr.open > .top-c::after{content:'';position:absolute;left:13px;top:34px;bottom:0;border-left:1.75px solid var(--elbow)}
+.top-c{position:relative}
+.ract{display:flex;align-items:center;gap:14px;margin:2px 0 0 36px;padding-left:12px}
+.ract button{border:0;background:none;padding:6px 0;font:800 12.5px/1.2 var(--ui);color:var(--ink-2)}
+.fold{display:inline-flex;align-items:center;gap:9px}
+.fold::before{content:'';width:24px;border-top:1.75px solid var(--elbow)}
+.kids{display:grid;gap:8px;margin:4px 0 0;padding-left:36px}
+.kid{position:relative}
+.kid::before{content:'';position:absolute;left:-23px;top:-14px;width:17px;height:28px;border:solid var(--elbow);border-width:0 0 1.75px 1.75px;border-bottom-left-radius:12px}
+.kid:not(:last-child)::after{content:'';position:absolute;left:-23px;top:-14px;bottom:-8px;border-left:1.75px solid var(--elbow)}
+.kid .ract{margin-left:36px}
+.thr > .foldrow{margin:2px 0 0 36px;padding-left:12px}
+.foldrow button{border:0;background:none;padding:6px 0;font:800 12.5px/1.2 var(--ui);color:var(--ink-2)}
+.rb p .at{font-weight:800;color:var(--accent-ink)}
+.rb-gone{background:transparent;border:1px dashed var(--line);color:var(--ink-2);font-size:14px}
+.hit > .rb,.entry.hit{animation:hit 1.8s ease-out}
+@keyframes hit{0%,45%{box-shadow:0 0 0 2.5px var(--accent)}100%{box-shadow:0 0 0 2.5px transparent}}
+.rc-re{display:flex;align-items:center;gap:8px;margin-top:12px;font:700 13.5px/1.3 var(--ui);color:var(--ink-2)}
+.rc-re b{color:var(--ink);font-weight:800}
+.rc-re button{border:0;background:none;padding:6px;margin:-6px 0;color:var(--ink-2);display:grid;place-items:center}
+.rc-re svg{width:16px;height:16px}
+.rc-re + .rc{margin-top:6px}
 .rc{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
-.rc textarea{flex:1;min-width:0;resize:none;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);border-radius:18px;padding:9px 14px;font:15px/1.4 var(--ui);max-height:140px}
+.rc textarea{flex:1;min-width:0;resize:none;border:0;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);border-radius:18px;padding:8px 14px;font:16px/1.4 var(--ui);max-height:140px}
 .rc textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--accent)}
 .rc .round{width:38px;height:38px}
 .rc .send{background:var(--accent);color:var(--on-accent);border:0}
@@ -229,9 +264,40 @@ body.has-mini main.wrap{padding-bottom:calc(196px + env(safe-area-inset-bottom,0
 .rs-note{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
 .uprog{display:grid;gap:3px;font-size:13px;color:var(--ink-2);margin-top:8px}
 .toggle{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+/* what's new: a little button left of the radio, a dot until the newest update is opened */
+.round.news{position:relative;width:34px;height:34px}
+.round.news svg{width:18px;height:18px}
+@media (max-width:374px){ .round.news{width:30px;height:30px} .round.news svg{width:17px;height:17px} }
+.round .dot{position:absolute;top:0;right:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.cl{margin-top:22px}
+.cl + .cl{padding-top:18px;border-top:1px dashed var(--line)}
+.cl-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;font:400 27px/1.1 var(--hand);margin:0}
+.cl-y{color:var(--ink-3)}
+.cl-new{align-self:center;font:800 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);box-shadow:inset 0 0 0 1.5px var(--accent);padding:5px 9px;border-radius:999px}
+.cl-t{margin:4px 0 0;font:800 11.5px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.cl-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.cl-list li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45}
+.cl-list li::before{content:'';position:absolute;left:4px;top:.56em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.cl-list li.qol{color:var(--ink-2);font-weight:700}
+.cl-list li.qol::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-2)}
 .toggle input{width:18px;height:18px;accent-color:var(--accent)}
 .acctpop{position:absolute;right:max(18px, env(safe-area-inset-right,0px));top:66px;z-index:40;width:min(340px, calc(100% - 36px));background:var(--paper);border-radius:20px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);padding:16px;display:grid;gap:12px;justify-items:start}
 .acctpop h3{margin:0;font:400 24px/1.1 var(--hand)}
+.acctpop hr{justify-self:stretch;width:100%;margin:0;border:0;border-top:1px dashed var(--line)}
+/* notifications: a count on your round letter, the list on top of the account menu */
+.me{position:relative}
+.me .n{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg);font:800 11px/19px var(--ui);text-align:center}
+.nlist{justify-self:stretch;list-style:none;margin:0 -8px;padding:0;display:grid;gap:2px;max-height:min(44vh,360px);overflow-y:auto;overscroll-behavior:contain;
+  /* a soft shadow at the bottom edge while there is more to scroll to */
+  background:linear-gradient(transparent,var(--paper) 70%) 0 100%/100% 44px no-repeat local,linear-gradient(transparent,color-mix(in srgb, var(--ink) 10%, transparent)) 0 100%/100% 14px no-repeat scroll}
+.nlist button{display:grid;grid-template-columns:28px minmax(0,1fr) 9px;gap:10px;align-items:start;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 8px;border-radius:14px;font:15px/1.35 var(--ui)}
+.nlist button:hover{background:var(--paper-2)}
+.nlist b{font-weight:800}
+.nlist .nx{display:block;margin-top:2px;font-size:13.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlist .nx svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.nlist time{font:600 12px var(--ui);color:var(--ink-3);white-space:nowrap}
+.nlist .d{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px}
+.isteps{justify-self:stretch;margin:0;padding:12px 14px 12px 32px;border-radius:14px;background:var(--bg);font-size:14px;line-height:1.45;display:grid;gap:5px}
 .acctpop p{margin:0;font-size:14px;color:var(--ink-2)}
 .invite{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--bg);justify-self:stretch}
 .invite code{font:700 13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
@@ -395,6 +461,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   <div class="wrap bar">
     <h1 class="brand">habituality<i>.</i></h1>
     <div class="htools">
+      <button class="round news" id="newsBtn" type="button" aria-label="What’s new" aria-haspopup="dialog"></button>
       <button class="round" id="radioBtn" type="button" aria-label="Radio" aria-haspopup="dialog"></button>
       <button class="sos" id="sos" type="button" aria-label="SOS: I really want to slip" title="I really want to slip"><i aria-hidden="true"></i>SOS</button>
       <button class="round" id="theme" type="button" aria-label="Switch theme"></button>
@@ -417,6 +484,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
 <div class="rs" id="rs" hidden role="dialog" aria-modal="true" aria-labelledby="rsTitle"></div>
+<div class="rs" id="cl" hidden role="dialog" aria-modal="true" aria-labelledby="clTitle"></div>
 <div class="sosov" id="sosOv" hidden role="dialog" aria-modal="true" aria-labelledby="soTitle"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <div class="alert" id="alert" hidden role="alert"></div>
@@ -480,7 +548,9 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
     pause: '<path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z" fill="currentColor" stroke="none"/>',
     skip: '<path d="M6 5.5v13l9-6.5z" fill="currentColor" stroke="none"/><path d="M18.5 5.5v13"/>',
+    home: '<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M12 7.8v6M9.3 11.4l2.7 2.6 2.7-2.6"/>',
     copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+    news: '<path d="M6.5 3.5h7.8l3.7 3.7v11.3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M14 3.5v4h4"/><path d="M8.5 12h7M8.5 15.8h5"/>',
   };
   function icon(name, cls) {
     const t = document.createElement('template');
@@ -512,6 +582,42 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } },
   };
   function slugId(name) { return String(name).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || ('h' + rid()); }
+  // "just now", "5m ago", "12h ago", "2d ago", "3w ago", "4mo ago", "1y ago"
+  function agoText(iso) {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    const m = Math.floor(Math.max(0, Date.now() - t) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return `${m}m ago`;
+    const hr = Math.floor(m / 60);
+    if (hr < 24) return `${hr}h ago`;
+    const d = Math.floor(hr / 24);
+    if (d < 7) return `${d}d ago`;
+    if (d < 30) return `${Math.floor(d / 7)}w ago`;
+    if (d < 365) return `${Math.floor(d / 30)}mo ago`;
+    return `${Math.floor(d / 365)}y ago`;
+  }
+  // the same for a day: "today", "yesterday", "3 days ago", "2 weeks ago", "6 months ago"
+  function agoDay(date) {
+    const glue = (x) => x.replace(' ', '\u00a0') + ' ago';   // never split “6 months” over two lines
+    const n = diffDays(date, T);
+    if (n <= 0) return 'today';
+    if (n === 1) return 'yesterday';
+    if (n < 7) return glue(`${n} days`);
+    const a = parse(date), b = parse(T);
+    const mo = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() - (b.getDate() < a.getDate() ? 1 : 0);
+    if (mo < 1) return glue(plural(Math.floor(n / 7), 'week'));
+    return mo < 12 ? glue(plural(mo, 'month')) : glue(plural(Math.floor(mo / 12), 'year'));
+  }
+  function agoEl(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return null;
+    return h('time', { class: 'ago', datetime: d.toISOString(), 'data-ago': iso, text: agoText(iso),
+      title: `${WEEKDAY[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTH[d.getMonth()].slice(0, 3)}, ${hhmm(iso)}` });
+  }
+  function refreshAgo() {
+    for (const el of document.querySelectorAll('time[data-ago]')) { const v = agoText(el.dataset.ago); if (el.textContent !== v) el.textContent = v; }
+  }
   function when(iso, forDate) {
     const d = new Date(iso);
     if (isNaN(d)) return '';
@@ -531,10 +637,34 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     { k: 'same', label: 'Same' },
     { k: 'strong', label: 'Stay strong' },
     { k: 'hug', label: 'Hug' },
+    { k: 'haha', label: 'HHHHHHHHHHHH', say: 'Laughing' },
   ];
   const MOOD = ['', 'Awful', 'Rough', 'Bad', 'Low', 'Meh', 'Okay', 'Good', 'Really good', 'Great', 'Amazing'];
   const TABS = ['week', 'month', 'charts', 'soon'];
   const TAB_LABEL = { week: 'Week', month: 'Month', charts: 'Charts', soon: 'Soon' };
+  // What's new: newest first. Plain words about what people can see or do; everything behind the scenes is one "QOL update" line.
+  const CHANGELOG = [
+    { id: '2026-12-24', date: '2026-12-24', qol: true, items: [
+      'Reply to a comment. Answers fold away under it: tap the dash to open them.',
+      'New reaction: HHHHHHHHHHHH.',
+      'Notifications. Your round letter shows a number when someone comments, replies or reacts. Tap it to see who.',
+      'habituality can live on your home screen like an app, on iPhone and Android. Tap your round letter, then “Install as an app”.',
+    ] },
+    { id: '2026-11-23', date: '2026-11-23', qol: true, items: [
+      'This list of updates, behind the new button next to the radio.',
+      'Days you’ve already read stay open. Only days after your last entry are hidden until you write again.',
+      'Replies are hidden too. New ones show once you’ve written today’s entry.',
+      'Replies show how long ago they were sent, like “12h ago”.',
+    ] },
+    { id: '2026-11-04', date: '2026-11-04', title: 'First version', items: [
+      'Week and month views with everyone’s entries for each day.',
+      'Write your day in three steps: your habits, the dial, then tags, a note and photos.',
+      'React and reply to your friends’ entries.',
+      'The SOS button: a breathing timer and music, and friends can tell you they’re there.',
+      'A shared radio everyone can add songs to.',
+      'Light and dark mode.',
+    ] },
+  ];
 
   // ================================================================== state
   const now0 = new Date();
@@ -602,8 +732,19 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     return S.config.habits.filter((hb) => follow.has(hb.id));
   }
   function canWrite() { return S.writable && !!S.me && (S.mode === 'example' || (S.mode === 'live' && S.loaded)); }
-  function wroteToday() { return !!(S.me && entry(S.me, T)); }
-  function canSeeOthers() { return !canWrite() || wroteToday(); }
+  // "Write today, see all", remembered: the last day you wrote an entry for opens that day and every day before it.
+  // Only days after it stay locked. Writing today opens everything.
+  function lastWritten() {
+    let last = null;
+    for (const [d, e] of Object.entries((S.me && S.days[S.me]) || {})) if (e && isDate(d) && d <= T && (!last || d > last)) last = d;
+    return last;
+  }
+  function canSeeDay(date) {
+    if (!canWrite()) return true;
+    const last = lastWritten();
+    return !!last && isDate(date) && date <= last;
+  }
+  const dayOf = (iso) => { const d = new Date(iso); return isNaN(d) ? null : ymd(d); };
   function urgesOn(date) {
     const out = [];
     for (const uid of Object.keys(S.urges)) for (const [id, u] of Object.entries(S.urges[uid] || {})) {
@@ -672,14 +813,18 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     const dark = effTheme() === 'dark';
     fill($('#theme'), icon(dark ? 'sun' : 'moon'));
     $('#theme').setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = dark ? '#0C111A' : '#ECE2D0'; });
   }
   { const t = store.get('habituality-theme'); if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t); }
-  $('#theme').addEventListener('click', () => {
+  function toggleTheme() {
     const next = effTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     store.set('habituality-theme', next);
     paintTheme();
-  });
+  }
+  // Signed in, the toggle lives in the account menu (the header has no room for it on phones);
+  // on the sign-in screen and the example page it stays in the header.
+  $('#theme').addEventListener('click', toggleTheme);
   if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', paintTheme); }
   paintTheme();
 
@@ -868,6 +1013,39 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     }
     return out.sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   }
+  // A reply to a comment is a comment with two more fields: parent ("<uid>~<id>" of the comment it hangs under) and re (who it answers).
+  // One level deep: answering a reply stays under the same comment and starts with that person's name.
+  const keyOf = (r) => `${r.by}~${r.id}`;
+  const isChild = (r) => typeof r.parent === 'string' && r.parent.includes('~');
+  function threadsOf(reps) {
+    const tops = new Map();
+    for (const r of reps) if (!isChild(r)) tops.set(keyOf(r), { key: keyOf(r), top: r, at: String(r.at || ''), kids: [] });
+    for (const r of reps) {
+      if (!isChild(r)) continue;
+      if (!tops.has(r.parent)) tops.set(r.parent, { key: r.parent, top: null, at: String(r.at || ''), kids: [] });   // its comment was deleted
+      tops.get(r.parent).kids.push(r);
+    }
+    return [...tops.values()].sort((a, b) => a.at.localeCompare(b.at));
+  }
+  const openThreads = new Set();
+  function toggleThread(key) { if (openThreads.has(key)) openThreads.delete(key); else openThreads.add(key); keepScroll(renderTab); }
+  function threadBox(th, owner, date) {
+    const open = openThreads.has(th.key);
+    const n = th.kids.length;
+    const replyBtn = (r) => (canWrite() && canSeeReply(r) ? h('button', { type: 'button', text: 'Reply', 'data-k': 're-' + keyOf(r), 'aria-label': `Reply to ${r.by === S.me ? 'your' : nameOf(r.by) + '’s'} comment`, onclick: () => startReply(owner, date, th.key, r.by) }) : null);
+    const view = (r, answers) => (canSeeReply(r) ? replyView(r, answers) : lockedReply(r));
+    const act = th.top ? replyBtn(th.top) : null;
+    const fold = n ? h('button', { class: 'fold', type: 'button', 'data-k': 'fold-' + th.key, 'aria-expanded': open ? 'true' : 'false', text: open ? (n === 1 ? 'Hide reply' : 'Hide replies') : `View ${plural(n, 'reply', 'replies')}`, onclick: () => toggleThread(th.key) }) : null;
+    return h('div', { class: 'thr' + (open && n ? ' open' : '') },
+      h('div', { class: 'top-c' },
+        th.top ? view(th.top) : h('div', { class: 'reply' }, h('span'), h('div', { class: 'rb rb-gone', text: 'This comment was deleted.' })),
+        act ? h('div', { class: 'ract' }, act) : null),
+      open && n ? h('div', { class: 'kids' }, th.kids.map((r) => {
+        const b = replyBtn(r);
+        return h('div', { class: 'kid' }, view(r, !th.top || r.re !== th.top.by), b ? h('div', { class: 'ract' }, b) : null);
+      })) : null,
+      fold ? h('div', { class: 'foldrow' }, fold) : null);
+  }
   function urgeRow(u) {
     const mine = u.by === S.me;
     const here = withYou(u.by, u.id);
@@ -891,7 +1069,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     const writers = order().filter((uid) => entry(uid, date)).sort((a, b) => String(entry(a, date).at || '').localeCompare(String(entry(b, date).at || '')));
     const others = writers.filter((u) => u !== S.me);
     const mine = !!(S.me && entry(S.me, date));
-    const see = canSeeOthers();
+    const see = canSeeDay(date);
     const us = urgesOn(date);
     if (us.length) box.append(h('div', { class: 'urges' }, us.map(urgeRow)));
     if (canWrite() && date <= T && !mine) {
@@ -903,8 +1081,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     }
     if (!see && others.length) {
       box.append(h('div', { class: 'lockline' }, icon('lock'),
-        others.length === 1 ? `${nameOf(others[0])} wrote this day.` : `${others.length} people wrote this day.`,
-        'Write today’s entry to read what others wrote.',
+        h('span', { class: 'll-t', text: `${others.length === 1 ? `${nameOf(others[0])} wrote this day.` : `${others.length} people wrote this day.`} Write today’s entry to read what others wrote.` }),
         date !== T ? h('button', { class: 'link', type: 'button', text: 'Write today', onclick: () => openSheet(T) }) : null));
     }
     for (const uid of writers) {
@@ -933,7 +1110,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     const habitsDone = Object.entries(e.habits && typeof e.habits === 'object' ? e.habits : {}).filter(([, v]) => v === 'clean' || v === 'slip');
     const tags = Array.isArray(e.tags) ? e.tags.filter((t) => typeof t === 'string').slice(0, 20) : [];
     const photos = Array.isArray(e.photos) ? e.photos.map(photoSrc).filter(Boolean).slice(0, 8) : [];
-    const card = h('article', { class: 'entry', style: `--pc:${colorOf(uid)}` },
+    const card = h('article', { class: 'entry' + isHit(`${uid}~${date}`), 'data-e': `${uid}~${date}`, style: `--pc:${colorOf(uid)}` },
       h('div', { class: 'e-h' },
         avatar(uid),
         h('div', { class: 'who' }, h('span', { class: 'e-name', text: uid === S.me ? `${nameOf(uid)}${nameOf(uid) === 'You' ? '' : ' (you)'}` : nameOf(uid) }), h('span', { class: 'e-time', text: when(e.at, date) })),
@@ -955,34 +1132,73 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       const pressed = S.me && who.includes(S.me);
       if (!mineCan && !who.length) continue;
       const names = who.map(nameOf).join(', ');
-      if (mineCan) rx.append(h('button', { class: 'rbtn', type: 'button', 'data-k': `rx-${uid}-${date}-${r.k}`, 'aria-pressed': pressed ? 'true' : 'false', title: names || r.label, onclick: () => toggleReact(uid, date, r.k) }, r.label, who.length ? h('b', { text: String(who.length) }) : null));
+      if (mineCan) rx.append(h('button', { class: 'rbtn', type: 'button', 'data-k': `rx-${uid}-${date}-${r.k}`, 'aria-pressed': pressed ? 'true' : 'false', 'aria-label': r.say ? r.say + (who.length ? `, ${who.length}` : '') : null, title: names || r.say || r.label, onclick: () => toggleReact(uid, date, r.k) }, r.label, who.length ? h('b', { text: String(who.length) }) : null));
       else rx.append(h('span', { class: 'rbtn ro', title: names }, r.label, h('b', { text: who.map(firstName).join(', ') })));
     }
     const reps = repliesFor(uid, date);
-    const repBox = h('div', { class: 'replies' }, reps.map((r) => replyView(r)));
+    const hiddenReps = reps.filter((r) => !canSeeReply(r)).length;
+    const repBox = h('div', { class: 'replies' }, threadsOf(reps).map((th) => threadBox(th, uid, date)),
+      hiddenReps ? h('div', { class: 'lockline rlock' }, icon('lock'),
+        h('span', { class: 'll-t', text: hiddenReps === 1 ? '1 new reply. Write today’s entry to read it.' : `${hiddenReps} new replies. Write today’s entry to read them.` }),
+        h('button', { class: 'link', type: 'button', text: 'Write today', onclick: () => openSheet(T) })) : null);
     const foot = h('div', null, rx.childNodes.length ? rx : null, reps.length ? repBox : null, canWrite() ? replyComposer(uid, date) : null);
     if (!rx.childNodes.length && !reps.length && canWrite()) foot.style.cssText = 'margin-top:12px;padding-top:2px;border-top:1px dashed var(--line)';
     card.append(foot);
     return card;
   }
-  function replyView(r) {
+  const isHit = (k) => (S.hit && S.hit.k === k && Date.now() - S.hit.t < 1800 ? ' hit' : '');
+  function replyView(r, answers) {
     const src = r.photo ? photoSrc(r.photo) : null;
     const del = r.by === S.me && canWrite() ? h('button', { class: 'del', type: 'button', text: 'Delete', onclick: (ev) => {
       const b = ev.currentTarget;
       if (b.dataset.sure) { put(`entries/${S.me}/replies/${r.id}`, null).catch((e) => toast(writeError(e))); }
       else { b.dataset.sure = '1'; b.textContent = 'Delete?'; b.style.color = 'var(--slip)'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Delete'; b.style.color = ''; } }, 3500); }
     } }) : null;
-    return h('div', { class: 'reply' }, avatar(r.by, true),
+    const who = answers && typeof r.re === 'string' && r.re !== r.by ? h('span', { class: 'at', text: `@${firstName(r.re)} ` }) : null;
+    return h('div', { class: 'reply' + isHit(keyOf(r)), 'data-r': keyOf(r) }, avatar(r.by, true),
       h('div', { class: 'rb' },
-        h('div', { class: 'rb-h' }, h('b', { text: nameOf(r.by) }), h('span', { text: hhmm(r.at) }), del),
-        typeof r.text === 'string' && r.text.trim() ? h('p', { text: r.text.slice(0, 1000) }) : null,
+        h('div', { class: 'rb-h' }, h('b', { text: nameOf(r.by) }), agoEl(r.at), del),
+        typeof r.text === 'string' && r.text.trim() ? h('p', null, who, r.text.slice(0, 1000)) : null,
         src ? h('img', { src, alt: '', loading: 'lazy', onclick: () => openPhoto(src), style: 'cursor:zoom-in' }) : null));
   }
+  // Replies are locked like entries: a friend's reply opens once you've written an entry on or after the day it was sent.
+  function canSeeReply(r) {
+    if (r.by === S.me) return true;
+    let d = dayOf(r.at) || r.date;
+    if (isDate(d) && d > T) d = T;   // a friend's clock running ahead never locks a reply past today
+    return canSeeDay(d);
+  }
+  function lockedReply(r) {
+    const rnd = mulberry32(hashStr(String(r.id) + r.by));
+    return h('div', { class: 'reply' + isHit(keyOf(r)), 'data-r': keyOf(r), 'aria-label': `${nameOf(r.by)}’s reply is hidden until you write today` },
+      avatar(r.by, true),
+      h('div', { class: 'rb rb-lock' },
+        h('div', { class: 'rb-h' }, h('b', { text: nameOf(r.by) }), agoEl(r.at), icon('lock')),
+        h('i', { class: 'bar', style: `width:${45 + rnd() * 40}%` })));
+  }
   const draftReplies = {};
+  const newDraft = () => ({ text: '', photo: null, preview: null, busy: false, re: null });
+  const draftOf = (owner, date) => { const key = `${owner}~${date}`; return draftReplies[key] || (draftReplies[key] = newDraft()); };
+  // "Reply" under a comment: the box at the bottom of that entry now answers that person
+  function startReply(owner, date, parent, by) {
+    const st = draftOf(owner, date);
+    st.re = { parent, by };
+    if (st.aim) st.aim(true);
+  }
   function replyComposer(owner, date) {
     const key = `${owner}~${date}`;
-    const st = draftReplies[key] || (draftReplies[key] = { text: '', photo: null, preview: null, busy: false });
-    const ta = h('textarea', { rows: '1', placeholder: owner === S.me ? 'Add to your entry…' : `Reply to ${firstName(owner)}…`, 'aria-label': `Reply to ${nameOf(owner)}`, maxlength: '1000' });
+    const st = draftOf(owner, date);
+    const ta = h('textarea', { rows: '1', maxlength: '1000' });
+    const reBar = h('div', { class: 'rc-re' });
+    st.aim = (focus) => {
+      const to = st.re ? (st.re.by === S.me ? 'yourself' : firstName(st.re.by)) : null;
+      reBar.hidden = !to;
+      fill(reBar, to ? [h('span', null, 'Replying to ', h('b', { text: to })), h('button', { type: 'button', 'aria-label': 'Stop replying to this comment', onclick: () => { st.re = null; st.aim(true); } }, icon('x'))] : null);
+      ta.placeholder = to ? 'Write a reply…' : owner === S.me ? 'Add to your entry…' : 'Add a comment…';
+      ta.setAttribute('aria-label', to ? `Reply to ${to}` : owner === S.me ? 'Add to your entry' : `Comment on ${nameOf(owner)}’s entry`);
+      if (focus) { ta.focus({ preventScroll: true }); ta.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+    };
+    st.aim(false);
     ta.value = st.text;
     const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; };
     ta.addEventListener('input', () => { st.text = ta.value; grow(); });
@@ -1002,14 +1218,16 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       if ((!text && !st.photo) || st.busy) return;
       const id = rid();
       try {
-        await put(`entries/${S.me}/replies/${id}`, Object.assign({ to: owner, date, text, at: isoNow() }, st.photo ? { photo: st.photo } : {}));
-        draftReplies[key] = { text: '', photo: null, preview: null, busy: false };
+        const re = st.re;
+        await put(`entries/${S.me}/replies/${id}`, Object.assign({ to: owner, date, text, at: isoNow() }, st.photo ? { photo: st.photo } : {}, re ? { parent: re.parent, re: re.by } : {}));
+        if (re) openThreads.add(re.parent);
+        draftReplies[key] = newDraft();
         ta.blur();
         schedule();
       } catch (e) { toast(writeError(e)); }
     };
     ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } });
-    return h('div', null,
+    return h('div', null, reBar,
       h('div', { class: 'rc' }, ta,
         h('button', { class: 'round', type: 'button', 'aria-label': 'Attach a photo', onclick: () => file.click() }, icon('photo')), file,
         h('button', { class: 'round send', type: 'button', 'aria-label': 'Send reply', onclick: send }, icon('send'))),
@@ -1020,6 +1238,106 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     const cur = (S.reactions[S.me] || {})[id];
     try { await queue(`entries/${S.me}/reactions/${id}`, () => put(`entries/${S.me}/reactions/${id}`, cur ? null : { to: owner, date, kind, at: isoNow() })); }
     catch (e) { toast(writeError(e)); }
+  }
+
+  // ================================================================== notifications
+  // Worked out from what's already here (comments, replies, reactions), so there is nothing extra to store
+  // except when you last looked: people/<you>.notifSeen, which follows you to every device.
+  const lc = (x) => String(x || '');
+  function notifications() {
+    const out = [], rx = new Map();
+    if (!S.me) return out;
+    for (const giver of Object.keys(S.replies)) {
+      if (giver === S.me) continue;
+      for (const [id, r] of Object.entries(S.replies[giver] || {})) {
+        if (!r || !isDate(r.date) || !entry(r.to, r.date) || !(typeof r.text === 'string' || r.photo)) continue;
+        const child = isChild(r);
+        const toMe = child && r.re === S.me;
+        if (!toMe && r.to !== S.me) continue;
+        const on = r.to === S.me ? 'your post' : r.to === giver ? 'their post' : `${firstName(r.to)}’s post`;
+        out.push({ by: giver, at: lc(r.at), owner: r.to, date: r.date, hit: `${giver}~${id}`, thread: child ? r.parent : null,
+          text: `${toMe ? 'replied to your comment on' : 'commented on'} ${on} from ${agoDay(r.date)}`,
+          locked: !canSeeReply(Object.assign({ id, by: giver }, r)), more: lc(r.text).trim().slice(0, 120) || 'Sent a photo' });
+      }
+    }
+    for (const giver of Object.keys(S.reactions)) {
+      if (giver === S.me) continue;
+      for (const r of Object.values(S.reactions[giver] || {})) {
+        const kind = r && r.to === S.me && isDate(r.date) && entry(S.me, r.date) ? REACTS.find((x) => x.k === r.kind) : null;
+        if (!kind) continue;
+        const k = `${giver}~${r.date}`;
+        const n = rx.get(k) || { by: giver, at: '', owner: S.me, date: r.date, hit: `${S.me}~${r.date}`, thread: null, kinds: [] };
+        n.kinds.push(kind.label);
+        if (lc(r.at) > n.at) n.at = lc(r.at);
+        rx.set(k, n);
+      }
+    }
+    for (const n of rx.values()) { n.multi = n.kinds.length > 1; n.text = n.multi ? `to your post from ${agoDay(n.date)}` : `reacted ${n.kinds[0]} to your post from ${agoDay(n.date)}`; out.push(n); }
+    return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+  }
+  const seenAt = () => { const p = S.people[S.me]; return p && typeof p.notifSeen === 'string' ? p.notifSeen : null; };
+  let marking = false;
+  async function markNotifsSeen(items) {
+    if (marking || S.mode !== 'live' || !canWrite() || !S.people[S.me]) return;
+    const last = items.length ? items[0].at : '';
+    const seen = seenAt();
+    if (seen && seen >= last) return;
+    marking = true;
+    try { await db.doc(`people/${S.me}`).update({ notifSeen: isoNow() > last ? isoNow() : last }); } catch (e) { /* tried again next time */ }
+    marking = false;
+  }
+  let nFresh = null;   // while the menu is open: what counted as new when you opened it
+  function paintNotifs() {
+    const b = $('#acct');
+    if (S.mode !== 'live' || !S.loaded || !b || b.hidden) return;
+    const items = notifications();
+    if (!seenAt()) { markNotifsSeen(items); }   // first time: start counting from now, not from the whole history
+    const seen = seenAt();
+    const open = !$('#acctPop').hidden;
+    const n = seen && !open ? items.filter((x) => x.at > seen).length : 0;
+    const old = b.querySelector('.n');
+    if (old) old.remove();
+    if (n) b.append(h('span', { class: 'n', 'aria-hidden': 'true', text: n > 9 ? '9+' : String(n) }));
+    b.setAttribute('aria-label', n ? `Your account, ${plural(n, 'new notification')}` : 'Your account');
+    const list = $('#nList');
+    if (!open || !list) return;
+    const sig = JSON.stringify(items.map((x) => [x.hit, x.at, x.text, x.locked, nameOf(x.by)]));
+    if (list.dataset.sig !== sig) {
+      list.dataset.sig = sig;
+      fill(list, items.length ? items.map((x) => h('li', null, h('button', { type: 'button', onclick: () => goToNotif(x) },
+        avatar(x.by, true),
+        h('span', null, x.multi ? ['Multiple reactions from ', h('b', { text: nameOf(x.by) })] : h('b', { text: nameOf(x.by) }), ` ${x.text} `, agoEl(x.at),
+          x.more ? h('span', { class: 'nx' }, x.locked ? icon('lock') : null, x.locked ? 'Write today’s entry to read it' : x.more) : null),
+        nFresh && x.at > nFresh ? h('span', { class: 'd', role: 'img', 'aria-label': 'New' }) : h('span'))))
+        : h('li', null, h('p', { style: 'padding:0 8px', text: 'Nothing yet. Comments, replies and reactions to you show up here.' })));
+    }
+    markNotifsSeen(items);
+  }
+  function goToNotif(x) {
+    $('#acctPop').hidden = true;
+    if (x.thread) openThreads.add(x.thread);
+    S.hit = { k: x.hit, t: Date.now() };
+    const week = mondayOf(x.date) === mondayOf(T);
+    if (week) S.weekSel = x.date;
+    else { const d = parse(x.date); S.monthView = { y: d.getFullYear(), m: d.getMonth() }; S.monthSel = x.date; }
+    const tab = week ? 'week' : 'month';
+    if (location.hash !== '#' + tab) history.pushState(null, '', '#' + tab);
+    setTab(tab);
+    const el = document.querySelector(`[data-r="${CSS.escape(x.hit)}"]`) || document.querySelector(`[data-e="${CSS.escape(`${x.owner}~${x.date}`)}"]`) || document.querySelector('.lockcard');
+    if (el) el.scrollIntoView({ block: el.matches('.reply') ? 'center' : 'start', behavior: 'auto' });
+    paintNotifs();
+  }
+
+  // ================================================================== install as an app
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', () => { installEvt = null; });
+  const isInstalled = () => navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  function installSteps() {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return ['Tap the Share button. In newer Safari it’s behind the ••• button.', 'Tap “Add to Home Screen”.', 'Leave “Open as Web App” on if you see it, then tap Add.'];
+    if (/Android/.test(ua)) return ['Open your browser’s menu (⋮ or ☰).', 'Tap “Install app” or “Add to Home screen”.', 'Confirm. It shows up next to your other apps.'];
+    return ['In Chrome or Edge, click the install icon at the right end of the address bar.', 'Or open the browser’s menu and look for “Install”.'];
   }
 
   // ================================================================== tabs
@@ -1184,7 +1502,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     unlockIfIdle();
     renderTab();
   }
-  function unlockIfIdle() { if (!F && !M.open && $('#sosOv').hidden) document.body.classList.remove('locked'); }
+  function unlockIfIdle() { if (!F && !M.open && $('#sosOv').hidden && $('#cl').hidden) document.body.classList.remove('locked'); }
   function markDirty() { if (F) F.dirty = true; }
   function renderSheet() {
     const sh = $('#sheet');
@@ -1632,6 +1950,49 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     if (M.open) renderRadio();
     if (P && !$('#sosOv').hidden) paintSOSMusic();
   }
+  // ================================================================== what's new
+  const NEWS_KEY = 'hb-seen-news';
+  const latestNews = () => (CHANGELOG[0] ? CHANGELOG[0].id : '');
+  function paintNewsDot() {
+    const b = $('#newsBtn');
+    const unseen = latestNews() && store.get(NEWS_KEY) !== latestNews();
+    const dot = b.querySelector('.dot');
+    if (unseen && !dot) b.append(h('i', { class: 'dot', 'aria-hidden': 'true' }));
+    if (!unseen && dot) dot.remove();
+    b.setAttribute('aria-label', unseen ? 'What’s new (unread)' : 'What’s new');
+  }
+  function openNews() {
+    const seenBefore = store.get(NEWS_KEY) || '';
+    store.set(NEWS_KEY, latestNews());
+    paintNewsDot();
+    const panel = h('div', { class: 'rs-panel anim' },
+      h('div', { class: 'rs-h' }, h('h2', { id: 'clTitle', text: 'What’s new' }),
+        h('button', { class: 'round', type: 'button', id: 'clClose', 'aria-label': 'Close', onclick: closeNews }, icon('x'))),
+      h('p', { class: 'rs-sub', text: 'Little updates to habituality, newest first.' }),
+      CHANGELOG.map((rel, i) => {
+        const d = parse(rel.date);
+        const fresh = seenBefore ? rel.id > seenBefore : i === 0;
+        return h('section', { class: 'cl' },
+          h('h3', { class: 'cl-h' }, `${d.getDate()} ${MONTH[d.getMonth()]}`, h('span', { class: 'cl-y', text: String(d.getFullYear()) }),
+            fresh ? h('span', { class: 'cl-new', text: 'New' }) : null),
+          rel.title ? h('p', { class: 'cl-t', text: rel.title }) : null,
+          h('ul', { class: 'cl-list' }, rel.items.map((t) => h('li', { text: t })), rel.qol ? h('li', { class: 'qol', text: 'QOL update' }) : null));
+      }));
+    fill($('#cl'), panel);
+    $('#cl').hidden = false;
+    document.body.classList.add('locked');
+    $('#clClose').focus();
+  }
+  function closeNews() {
+    $('#cl').hidden = true;
+    unlockIfIdle();
+    $('#newsBtn').focus();
+  }
+  $('#newsBtn').append(icon('news'));
+  $('#newsBtn').addEventListener('click', openNews);
+  $('#cl').addEventListener('click', (e) => { if (e.target.id === 'cl') closeNews(); });
+  paintNewsDot();
+
   $('#radioBtn').append(icon('music'));
   $('#radioBtn').addEventListener('click', () => openRadio());
   function openRadio() {
@@ -1943,6 +2304,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     if (e.key !== 'Escape') return;
     if (!$('#lb').hidden) { closePhoto(); return; }
     if (!$('#sosOv').hidden) return;
+    if (!$('#cl').hidden) { closeNews(); return; }
     if (M.open) { closeRadio(); return; }
     if (!$('#acctPop').hidden) { $('#acctPop').hidden = true; $('#acct').focus(); return; }
     if (F) closeSheet(false);
@@ -1950,6 +2312,9 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 
   // ================================================================== render loop
   let rq = false;
+  let pressed = 0;   // when a press began; it expires after 1.5s, because phones sometimes swallow the end of a press
+  document.addEventListener('pointerdown', () => { pressed = Date.now(); }, true);
+  for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => { setTimeout(() => { pressed = 0; }, 60); }, true);
   function schedule() {
     if (rq) return;
     rq = true;
@@ -1965,6 +2330,8 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       }
       if (P && !$('#sosOv').hidden) paintSOS();
       if (M.open) renderRadio();
+      paintNotifs();
+      if (pressed && Date.now() - pressed < 1500) { setTimeout(schedule, 80); return; }
       const a = document.activeElement;
       if (a && a.tagName === 'TEXTAREA' && $('#main').contains(a)) return;
       renderNav();
@@ -1972,7 +2339,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     });
   }
   document.addEventListener('focusout', (e) => { if (e.target && e.target.tagName === 'TEXTAREA') setTimeout(schedule, 0); });
-  setInterval(() => { const nt = ymd(new Date()); if (nt !== T) { const was = T; T = nt; if (S.weekSel === was) S.weekSel = T; schedule(); } }, 60000);
+  setInterval(() => { refreshAgo(); const nt = ymd(new Date()); if (nt !== T) { const was = T; T = nt; if (S.weekSel === was) S.weekSel = T; schedule(); } }, 60000);
 
   // ================================================================== live mode (data from server.py)
   function onStoreError() {
@@ -2014,7 +2381,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       for (const uid of Object.keys(m)) ensureSubs(uid);
       if (!snap.metadata.fromCache && !S.loaded) {
         S.loaded = true; clearTimeout(timer);
-        if (S.me && S.writable && !m[S.me]) put(`people/${S.me}`, { joined: isoNow(), habits: ['smoking'] }).catch((e) => writeError(e));
+        if (S.me && S.writable && !m[S.me]) put(`people/${S.me}`, { joined: isoNow(), habits: ['smoking'], notifSeen: isoNow() }).catch((e) => writeError(e));
         if (!$('#notice').hidden && /Offline/.test($('#notice').textContent)) notice(null);
       }
       schedule();
@@ -2098,6 +2465,11 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       });
       es.addEventListener('users', () => { loadUsers().then(schedule).catch(() => {}); });
       es.onerror = () => { down = true; };
+      let away = 0;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') { away = Date.now(); return; }
+        if (away && Date.now() - away > 60000) { load().catch(() => {}); loadUsers().then(schedule).catch(() => {}); }
+      });
       es.onopen = () => { if (down) { down = false; load().catch(() => {}); loadUsers().then(schedule).catch(() => {}); } };
     }
     const userApi = {
@@ -2121,6 +2493,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     db = A.db; user = A.user; assets = A.assets;
     const acct = $('#acct');
     acct.hidden = false;
+    $('#theme').hidden = true;
     acct.textContent = (me.name || me.username || '?').trim().charAt(0).toUpperCase();
     acct.addEventListener('click', toggleAcct);
     try { await A.loadUsers(); } catch (e) { /* retried on stream */ }
@@ -2135,7 +2508,22 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     const btn = $('#acct');
     p.style.top = (btn.offsetTop + btn.offsetHeight + 10) + 'px';
     const inviteBox = h('div', { class: 'invite', hidden: true });
+    const steps = h('ol', { class: 'isteps', hidden: true });
+    const installBtn = isInstalled() ? null : h('button', { class: 'btn ghost small', type: 'button', id: 'installBtn', onclick: async () => {
+      if (installEvt) { const ev = installEvt; installEvt = null; try { await ev.prompt(); return; } catch (e) { /* fall back to the steps */ } }
+      fill(steps, installSteps().map((t) => h('li', { text: t })));
+      steps.hidden = !steps.hidden;
+    } }, icon('home'), 'Install as an app');
+    const themeBtn = h('button', { class: 'btn ghost small', type: 'button', id: 'themeMenu' });
+    const paintThemeBtn = () => { const dark = effTheme() === 'dark'; fill(themeBtn, icon(dark ? 'sun' : 'moon'), dark ? 'Day mode' : 'Night mode'); };
+    // stopPropagation: the icon is redrawn, so the click would look like it came from outside the menu and close it
+    themeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTheme(); paintThemeBtn(); });
+    paintThemeBtn();
+    nFresh = seenAt();
     fill(p,
+      h('h3', { text: 'Notifications' }),
+      h('ul', { class: 'nlist', id: 'nList' }),
+      h('hr'),
       h('h3', { text: me.name || me.username }),
       h('p', { text: `Signed in as @${me.username}${me.role === 'owner' ? ' · owner' : ''}` }),
       h('button', { class: 'btn small', type: 'button', onclick: async (e) => {
@@ -2156,8 +2544,11 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
         b.disabled = false;
       } }, 'Invite a friend'),
       inviteBox,
+      installBtn, steps,
+      themeBtn,
       h('button', { class: 'link quiet', type: 'button', text: 'Sign out', onclick: async () => { try { await api('POST', 'api/logout', {}); } catch (e) { /* ignore */ } location.reload(); } }));
     p.hidden = false;
+    paintNotifs();
   }
   document.addEventListener('click', (e) => { const p = $('#acctPop'); if (!p.hidden && !e.target.closest('#acctPop') && !e.target.closest('#acct')) p.hidden = true; });
   function showAuth(info) {
@@ -2165,7 +2556,7 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
     for (const x of TABS) $('#tab-' + x).hidden = true;
     $('#tab-auth').hidden = false;
     $('#nav').hidden = true;
-    $('#sos').hidden = true; $('#radioBtn').hidden = true;
+    $('#sos').hidden = true; $('#radioBtn').hidden = true; $('#newsBtn').hidden = true;
     const params = new URLSearchParams(location.search);
     const invite = params.get('invite') || '';
     let mode = info && info.setup ? 'setup' : invite ? 'join' : 'login';
@@ -2311,6 +2702,12 @@ body.has-mini .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
           replies[giver]['ex' + i + owner.slice(3)] = { to: owner, date, text, at: new Date(Date.parse(e.at) + 40 * 60000).toISOString() };
         }
       }
+    }
+    if (days[LI][T]) {
+      const t0 = Date.parse(days[LI][T].at), at = (m) => new Date(Math.min(nowMs - 60000, t0 + m * 60000)).toISOString();
+      replies[JO].exA = { to: LI, date: T, text: 'The after-lunch one is the worst.', at: at(20) };
+      replies[LI].exB = { to: LI, date: T, text: 'Every single day!', at: at(31), parent: `${JO}~exA`, re: JO };
+      replies[JO].exC = { to: LI, date: T, text: 'Walk with me tomorrow?', at: at(38), parent: `${JO}~exA`, re: LI };
     }
     S.days = days; S.reactions = reactions; S.replies = replies; S.urges = urges;
     notice([h('b', { text: 'Example. ' }), 'Three made-up people and a month of their entries. Nothing here is saved. Run it with server.py to start your real journal.']);

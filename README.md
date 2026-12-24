@@ -8,17 +8,22 @@ Write your day, turn a dial, see how everyone else is doing, Also you can press 
 ## What it does
 
 - **Week and month views:** tap a day to see everyone's entries, like a comment thread.
-- **Write today, see all:** friends' entries stay hidden until you've written your own for today.
+- **Write today, see all:** friends' entries and replies stay hidden until you've written your own.
+  - Days up to your last entry stay open, so you don't lose what you already read.
 - **A daily entry in three steps:**
   1. Clean or slipped, for each habit you follow.
   2. A 1–10 dial for how the day was.
   3. Optional tags, a formatted note and photos.
-- **Reactions and replies:** quick reactions, or a reply with text or a photo.
+- **Reactions and comments:** quick reactions (including HHHHHHHHHHHH), or a comment with text or a photo.
+  - Reply to a comment: the answers fold away under it behind a short dash line.
+- **Notifications:** your round letter shows how many people commented, replied or reacted. They only show inside the app: nothing is sent through Google or Apple.
 - **SOS button:** logs the urge, flashes the screen and marks the day red for everyone.
   - It starts a 10-minute breathing timer and music.
   - Friends get a live alert and can answer "I'm here".
 - **Shared radio:** a playlist everyone can add songs to, with a mini-player above the tab bar.
-- **Light and dark mode**, made for phones first.
+- **What's new:** a small button next to the radio lists each update in plain words.
+- **Installs like an app** on iPhone and Android: own icon, full screen (account menu → Install as an app).
+- **Light and dark mode** (switch it in your account menu), made for phones first.
 
 ## How it runs
 
@@ -64,11 +69,20 @@ Admin commands: `habituality invite | users | passwd NAME | bans | unban IP | ba
   - Every change is checked on the server, so you can only edit your own entries.
   - Uploads are type-checked, and SVG files aren't accepted.
   - Every change needs a custom header, which blocks requests forged from other sites (CSRF).
-- **Known limit:** "write today, see all" is a rule in the page, not on the server. Basically you cant see other people's entries only after you write your own entry.
+- **Known limit:** "write today, see all" is a rule in the page, not on the server. The page hides locked entries and replies, but the server still sends them to every signed-in friend.
 
 ## Status
 
-First version. The **Charts** and **Soon** tabs are placeholders.
+Updated 24 Dec 2026 (see "What's new" in the app). The **Charts** and **Soon** tabs are placeholders.
+
+## Tests
+
+```sh
+pip install playwright && python3 -m playwright install chromium
+python3 tests/run_all.py
+```
+
+130 checks: passwords and blocking, a full two-person run in real browsers, the 23 Nov update, and replies, notifications and installing.
 
 ## Credits
 - Designed and architected by me.

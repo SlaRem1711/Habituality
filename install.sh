@@ -13,7 +13,7 @@ SRC="$(cd "$(dirname "$0")" && pwd)"
 APP=/opt/habituality
 DATA=/var/lib/habituality
 
-for f in server.py index.html common-passwords.txt.gz habituality.service; do
+for f in server.py index.html common-passwords.txt.gz habituality.service icons/icon-192.png; do
   [ -f "$SRC/$f" ] || { echo "Missing $f next to install.sh" >&2; exit 1; }
 done
 
@@ -30,6 +30,8 @@ fi
 install -d -m 0755 "$APP"
 if [ "$SRC" != "$APP" ]; then
   install -m 0644 "$SRC/server.py" "$SRC/index.html" "$SRC/common-passwords.txt.gz" "$APP/"
+  install -d -m 0755 "$APP/icons"
+  install -m 0644 "$SRC"/icons/*.png "$APP/icons/"
 fi
 install -d -m 0750 -o habituality -g habituality "$DATA"
 install -m 0644 "$SRC/habituality.service" /etc/systemd/system/habituality.service
