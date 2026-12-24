@@ -71,9 +71,6 @@ Admin commands: `habituality invite | users | passwd NAME | bans | unban IP | ba
   - Every change needs a custom header, which blocks requests forged from other sites (CSRF).
 - **Known limit:** "write today, see all" is a rule in the page, not on the server. The page hides locked entries and replies, but the server still sends them to every signed-in friend.
 
-## Status
-
-Updated 24 Dec 2026 (see "What's new" in the app). The **Charts** and **Soon** tabs are placeholders.
 
 ## Tests
 
